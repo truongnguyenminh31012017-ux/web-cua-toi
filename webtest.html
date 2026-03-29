@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web siêu xịn 😎</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        #chatBox {
+            border: 1px solid black;
+            height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+            margin-top: 10px;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔥 Web của tôi 🔥</h1>
+
+    <!-- ẢNH -->
+    <img src="anh.png">
+
+    <p>Chào mừng bạn 😎</p>
+
+    <!-- GAME ĐẾM SỐ -->
+    <h2>Game Đếm Số</h2>
+    <h3 id="number">0</h3>
+    <button onclick="count()">Bấm để tăng</button>
+
+    <!-- CHAT -->
+    <h2>Chat</h2>
+    <input type="text" id="msg" placeholder="Nhập tin nhắn...">
+    <button onclick="send()">Gửi</button>
+
+    <div id="chatBox"></div>
+
+    <script>
+        // GAME
+        let num = 0;
+
+        function count() {
+            num++;
+            document.getElementById("number").innerText = num;
+
+            let random = Math.random();
+
+            if (random < 0.2) {
+                alert("💥 Bị reset!");
+                num = 0;
+                document.getElementById("number").innerText = num;
+            }
+        }
+
+        // CHAT
+        function send() {
+            let input = document.getElementById("msg");
+            let message = input.value;
+
+            if (message.trim() === "") return;
+
+            let chatBox = document.getElementById("chatBox");
+
+            chatBox.innerHTML += "<p>👤 Bạn: " + message + "</p>";
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
